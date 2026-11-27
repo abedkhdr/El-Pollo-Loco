@@ -11,6 +11,14 @@
     <script src="models/chicken.class.js"></script>
     <script src="models/cloud.class.js"></script>
     <script src="models/status-bar.class.js"></script>
+    <script src="models/coin-status-bar.class.js"></script>
+    <script src="models/bottle-status-bar.class.js"></script>
+    <script src="models/endboss-status-bar.class.js"></script>
+    <script src="models/coin.class.js"></script>
+    <script src="models/bottle.class.js"></script>
+    <script src="models/game-over.class.js"></script>
+    <script src="models/win-screen.class.js"></script>
+    <script src="models/start-screen.class.js"></script>
     <script src="models/world.class.js"></script>
     <script src="models/background-object.class.js"></script>
     <script src="models/keyboard.class.js"></script>
@@ -22,7 +30,24 @@
   </head>
   <body onload="init()">
     <h1>El Pollo Loco</h1>
+    <p class="rotate-hint">Bitte drehe dein Gerät ins Querformat.</p>
 
-    <canvas id="canvas" width="720px" height="480px"> </canvas>
+    <div class="game-container">
+      <canvas id="canvas" width="720" height="480"> </canvas>
+      <button id="startButton" onclick="startGame()">Spiel starten</button>
+      <button id="restartButton" onclick="reload()" hidden>Neustart</button>
+      <details id="controls" class="controls">
+        <summary>Steuerung</summary>
+        <p>← →: Nach links oder rechts laufen</p>
+        <p>Leertaste: Springen und Hühner von oben besiegen</p>
+        <p>D: Eine gesammelte Flasche werfen</p>
+      </details>
+      <div id="touchControls" hidden>
+        <button id="leftButton">←</button>
+        <button id="rightButton">→</button>
+        <button id="jumpButton">Springen</button>
+        <button id="throwButton">Werfen</button>
+      </div>
+    </div>
   </body>
 </html>

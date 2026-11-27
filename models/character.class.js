@@ -2,6 +2,8 @@ class Character extends movableObject {
   height = 290;
   y = 80;
   speed = 8;
+  deathStarted = false;
+  deathAnimationFinished = false;
   IMAGES_WALKING = [
     "img/2_character_pepe/2_walk/W-21.png",
     "img/2_character_pepe/2_walk/W-22.png",
@@ -69,6 +71,7 @@ class Character extends movableObject {
 
   world;
 
+  // Bereitet Pepe und seine Animationen vor.
   constructor() {
     super().loadImage("img/2_character_pepe/2_walk/W-21.png");
     this.loadImages(this.IMAGES_WALKING);
@@ -81,6 +84,7 @@ class Character extends movableObject {
     this.animate();
   }
 
+  // Merkt sich Pepes letzte Aktion fürs Einschlafen.
   updateLastAction() {
     const keys = this.world.keyboard;
     if (
@@ -95,6 +99,7 @@ class Character extends movableObject {
     }
   }
 
+  // Steuert Pepe und zeigt die passende Animation.
   animate() {
     setInterval(() => {
       if (this.isDead()) return;
@@ -118,7 +123,16 @@ class Character extends movableObject {
 
     setInterval(() => {
       if (this.isDead()) {
-        this.playAnimation(this.IMAGES_DEAD);
+        if (!this.deathStarted) {
+          this.currentImage = 0;
+          this.deathStarted = true;
+        }
+
+        if (this.currentImage < this.IMAGES_DEAD.length) {
+          this.playAnimation(this.IMAGES_DEAD);
+        } else {
+          this.deathAnimationFinished = true;
+        }
       } else if (this.isHurt()) {
         this.playAnimation(this.IMAGES_HURT);
       } else if (this.isAboveGround()) {
@@ -133,6 +147,7 @@ class Character extends movableObject {
     }, 100);
   }
 
+  // Lässt Pepe nach oben springen.
   jump() {
     this.speedY = 30;
   }

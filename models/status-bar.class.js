@@ -10,6 +10,7 @@ class StatusBar extends DrawableObject {
 
   percentage = 100;
 
+  // Bereitet eine volle Lebensleiste vor.
   constructor() {
     super();
     this.loadImages(this.IMAGES);
@@ -20,12 +21,14 @@ class StatusBar extends DrawableObject {
     this.setPercentage(100);
   }
 
+  // Passt die Leiste an den aktuellen Füllstand an.
   setPercentage(percentage) {
     this.percentage = percentage;
     let path = this.IMAGES[this.resolveImageIndex()];
     this.img = this.imageCache[path];
   }
 
+  // Wählt das passende Bild für den Füllstand.
   resolveImageIndex() {
     if (this.percentage == 100) {
       return 5;
